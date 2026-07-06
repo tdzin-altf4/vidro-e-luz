@@ -5,6 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vidro & Luz — Ateliê de Vitral</title>
 <meta name="description" content="Vidro & Luz — vitrais artesanais sob medida, cortados e chumbados à mão.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/vidro-e-luz/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F5F2E8'/%3E%3Cpolygon points='16,4 28,12 22,28 10,28 4,12' fill='none' stroke='%2318181A' stroke-width='2'/%3E%3Cpolygon points='16,4 22,14 16,18 10,14' fill='%232E6FA8'/%3E%3Cpolygon points='10,14 16,18 12,28 10,28 4,12' fill='%23B5304A'/%3E%3Cpolygon points='22,14 28,12 22,28 16,18' fill='%23D9A441'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Vidro & Luz — Ateliê de Vitral">
+<meta property="og:description" content="Vitrais artesanais sob medida, cortados e chumbados à mão.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/vidro-e-luz/">
+<meta property="og:image" content="https://images.pexels.com/photos/32854982/pexels-photo-32854982.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vidro & Luz — Ateliê de Vitral">
+<meta name="twitter:description" content="Vitrais artesanais sob medida, cortados e chumbados à mão.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/32854982/pexels-photo-32854982.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Vidro & Luz",
+  "description": "Ateliê de vitral artesanal, painéis cortados e chumbados sob medida.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua do Vitral, 55 — Centro Histórico"
+  },
+  "telephone": "+5531997773311",
+  "email": "oi@vidroeluz.com.br",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  }
+}
+</script>
 <style>
   :root{
     --lead:#2E2E30;
@@ -20,8 +53,12 @@
   html{scroll-behavior:smooth;}
   body{background:var(--cream); color:var(--lead-deep); font-family:'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; line-height:1.65;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--azure); outline-offset:3px; border-radius:2px;}
   .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
   .serif{font-family:Georgia,serif;}
+
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--lead-deep); color:var(--cream); padding:12px 20px; z-index:100; font-size:13px;}
+  .skip-link:focus{left:16px; top:16px;}
 
   nav{position:sticky; top:0; z-index:50; background:rgba(245,242,232,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
   .nav-row{display:flex; justify-content:space-between; align-items:center; padding:22px 36px;}
@@ -94,8 +131,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .light-sweep{ animation:none; opacity:0; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .work .w-photo img{ transition:none !important; }
+    .work:hover .w-photo img{ transform:none; }
   }
 
   @media(max-width:900px){
@@ -112,9 +152,17 @@
     .proc-grid{grid-template-columns:1fr 1fr; gap:30px;}
     .contact-inner{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:27px;}
+    h2{font-size:26px;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -124,13 +172,13 @@
       <a href="#processo">Processo</a>
       <a href="#contato">Visitar</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="conteudo">
   <div class="hero-inner">
     <div>
       <div class="eyebrow">Ateliê de vitral sob medida</div>
@@ -169,21 +217,21 @@
   </div>
   <div class="works">
     <div class="work reveal">
-      <div class="w-photo"><img src="https://images.pexels.com/photos/32854982/pexels-photo-32854982.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Vitral colorido em janela"></div>
+      <div class="w-photo"><img src="https://images.pexels.com/photos/32854982/pexels-photo-32854982.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Vitral colorido em janela" width="500" height="375" loading="lazy"></div>
       <div class="w-info">
         <h3>Painel de Porta</h3>
         <p>Desenho floral em vidro temperado, chumbo tradicional.</p>
       </div>
     </div>
     <div class="work reveal" style="transition-delay:.08s">
-      <div class="w-photo"><img src="https://images.pexels.com/photos/5712135/pexels-photo-5712135.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Vitral em janela de igreja"></div>
+      <div class="w-photo"><img src="https://images.pexels.com/photos/5712135/pexels-photo-5712135.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Vitral em janela de igreja" width="500" height="375" loading="lazy"></div>
       <div class="w-info">
         <h3>Vitral Religioso</h3>
         <p>Restauração de vitral histórico, peça por peça.</p>
       </div>
     </div>
     <div class="work reveal" style="transition-delay:.16s">
-      <div class="w-photo"><img src="https://images.pexels.com/photos/3820244/pexels-photo-3820244.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Vitral geométrico colorido"></div>
+      <div class="w-photo"><img src="https://images.pexels.com/photos/3820244/pexels-photo-3820244.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Vitral geométrico colorido" width="500" height="375" loading="lazy"></div>
       <div class="w-info">
         <h3>Luminária Sob Medida</h3>
         <p>Cúpula de vitral geométrico para iluminação residencial.</p>
@@ -192,7 +240,7 @@
   </div>
 </section>
 
-<div class="process">
+<div class="process" id="processo">
   <div class="wrap" style="padding:80px 0;">
     <div class="section-head reveal" style="margin-bottom:56px;">
       <div class="eyebrow" style="color:var(--gold);">Como trabalhamos</div>
@@ -214,13 +262,13 @@
         <div class="eyebrow">Visite o ateliê</div>
         <h2>Aberto de <em>terça a sábado</em></h2>
       </div>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5531997773311" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div>
       <div class="info-row"><span>Endereço</span>Rua do Vitral, 55 — Centro Histórico</div>
       <div class="info-row"><span>Horário</span>Terça a sábado, 9h às 18h</div>
-      <div class="info-row"><span>Telefone</span>(31) 99777-3311</div>
-      <div class="info-row"><span>E-mail</span>oi@vidroeluz.com.br</div>
+      <div class="info-row"><span>Telefone</span><a href="tel:+5531997773311">(31) 99777-3311</a></div>
+      <div class="info-row"><span>E-mail</span><a href="mailto:oi@vidroeluz.com.br">oi@vidroeluz.com.br</a></div>
     </div>
   </div>
 </section>
@@ -235,9 +283,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const revealTargets = document.querySelectorAll('.reveal');
